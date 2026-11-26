@@ -28,37 +28,37 @@ const VO_OFFSET = 18; // 0.3s
 
 // ─── Edit marks (seconds in the final video, measured from the voiceover) ──
 const M = {
-  reveal: 3.4, // "Meet HookForge AI"
-  create: 5.45, // "Drop in any idea"
-  typeStart: 5.55,
-  typeEnd: 6.9,
-  tap: 7.0, // "and in seconds"
-  results: 7.55,
-  cards: [7.62, 9.25, 10.38, 11.64], // X thread · LinkedIn · video script · newsletter
-  voice: 12.9, // "All in your voice"
-  voicePunch: 14.0,
-  price: 14.7, // "Unlimited"
-  priceSlam: 16.25, // "nine ninety"
-  cta: 17.55, // "Start free today"
-  ctaTap: 18.4,
-  endLogo: 20.0,
+  reveal: 3.4, // "Conheça o HookForge AI"
+  create: 5.2, // "Jogue qualquer ideia"
+  typeStart: 5.3,
+  typeEnd: 6.6,
+  tap: 7.15, // "e em segundos"
+  results: 7.95,
+  cards: [8.45, 9.87, 11.63, 13.07], // thread pro X · post LinkedIn · roteiro · newsletter
+  voice: 14.35, // "Tudo com a sua voz"
+  voicePunch: 15.3,
+  price: 15.8, // "Ilimitado"
+  priceSlam: 17.0, // "nove e noventa"
+  cta: 18.7, // "Comece grátis hoje"
+  ctaTap: 19.4,
+  endLogo: 20.6,
 };
 
 // Caption phrases (seconds) — words are spread inside each window by length.
 const PHRASES: { start: number; end: number; text: string }[] = [
-  { start: 5.55, end: 6.83, text: "Drop in any idea," },
-  { start: 6.98, end: 7.51, text: "and in seconds" },
-  { start: 7.58, end: 9.02, text: "you get an X thread," },
-  { start: 9.21, end: 10.19, text: "a LinkedIn post," },
-  { start: 10.34, end: 11.44, text: "a short video script," },
-  { start: 11.6, end: 12.62, text: "and a newsletter." },
-  { start: 13.04, end: 14.47, text: "All in your voice." },
+  { start: 5.28, end: 6.54, text: "Jogue qualquer ideia," },
+  { start: 6.67, end: 8.36, text: "e em segundos você recebe" },
+  { start: 8.45, end: 9.49, text: "uma thread pro X," },
+  { start: 9.87, end: 11.3, text: "um post pro LinkedIn," },
+  { start: 11.63, end: 12.96, text: "um roteiro de vídeo curto" },
+  { start: 13.07, end: 14.25, text: "e uma newsletter." },
+  { start: 14.5, end: 15.62, text: "Tudo com a sua voz." },
 ];
-const KEYWORDS = new Set(["idea,", "seconds", "X", "thread,", "LinkedIn", "video", "script,", "newsletter.", "voice."]);
+const KEYWORDS = new Set(["ideia,", "segundos", "thread", "X,", "LinkedIn,", "roteiro", "vídeo", "newsletter.", "voz."]);
 
 // Voiceover activity windows (for music ducking).
 const VO_WINDOWS: [number, number][] = [
-  [0.3, 3.25], [3.72, 5.17], [5.55, 12.62], [13.04, 14.47], [14.8, 17.31], [17.69, 19.02],
+  [0.3, 3.19], [3.43, 5.02], [5.28, 14.25], [14.5, 15.62], [15.91, 18.61], [18.88, 20.02],
 ];
 
 // ─── Brand ────────────────────────────────────────────────────────────────
@@ -148,19 +148,11 @@ const Finish: React.FC<{ f: number }> = ({ f }) => {
   const cuts = [S(M.reveal), S(M.results), S(M.price), S(M.cta)];
   const leak = Math.max(...cuts.map((c) => (f >= c - 4 && f < c + 40 ? Math.sin(((f - c + 4) / 44) * Math.PI) : 0)));
   const flash = Math.max(...cuts.map((c) => (f >= c && f < c + 8 ? 1 - (f - c) / 8 : 0)));
-  const seed = f % 8;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,0.65) 100%)" }} />
-      <AbsoluteFill style={{ opacity: leak * 0.55, mixBlendMode: "screen", background: `radial-gradient(ellipse at ${20 + leak * 60}% 20%, rgba(255,150,60,0.9) 0%, transparent 45%), radial-gradient(ellipse at 90% ${80 - leak * 30}%, rgba(236,72,153,0.7) 0%, transparent 40%)` }} />
-      <AbsoluteFill style={{ background: "#FFE7D1", opacity: flash * 0.55, mixBlendMode: "screen" }} />
-      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, opacity: 0.07, mixBlendMode: "overlay" }}>
-        <filter id={`grain${seed}`}>
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={seed} stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter={`url(#grain${seed})`} />
-      </svg>
+      <AbsoluteFill style={{ opacity: leak * 0.22, background: `radial-gradient(ellipse at ${20 + leak * 60}% 20%, rgba(255,150,60,0.9) 0%, transparent 45%), radial-gradient(ellipse at 90% ${80 - leak * 30}%, rgba(236,72,153,0.7) 0%, transparent 40%)` }} />
+      <AbsoluteFill style={{ background: "#FFE7D1", opacity: flash * 0.16 }} />
       {/* social-style progress bar */}
       <div style={{ position: "absolute", top: 0, left: 0, height: 8, width: `${(f / PROMO_DURATION_IN_FRAMES) * 100}%`, background: GRAD, boxShadow: "0 0 18px rgba(255,122,26,0.8)" }} />
     </AbsoluteFill>
@@ -186,7 +178,7 @@ const Captions: React.FC<{ f: number }> = ({ f }) => {
   const phraseIn = sp(f, S(p.start), 16, 200);
   return (
     <div style={{ position: "absolute", left: 50, right: 50, top: 1570, display: "flex", justifyContent: "center" }}>
-    <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0 22px", padding: "14px 34px 18px", borderRadius: 34, background: "rgba(8,8,14,0.62)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.06)", boxShadow: "0 20px 60px rgba(0,0,0,0.5)", opacity: Math.min(1, phraseIn * 1.5), transform: `scale(${0.9 + 0.1 * phraseIn})` }}>
+    <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0 22px", padding: "14px 34px 18px", borderRadius: 34, background: "rgba(8,8,14,0.82)", border: "1px solid rgba(255,255,255,0.06)", boxShadow: "0 20px 60px rgba(0,0,0,0.5)", opacity: Math.min(1, phraseIn * 1.5), transform: `scale(${0.9 + 0.1 * phraseIn})` }}>
       {words.slice(0, Math.max(visible, 1)).map((w, i) => {
         const wp = sp(f, S(times[i]), 12, 260);
         const active = i === visible - 1;
@@ -491,11 +483,11 @@ const CtaScreen: React.FC<{ f: number }> = ({ f }) => {
 
 const CHAOS = [
   { t: "thread_v7_FINAL.txt", x: 60, y: 210, r: -9 },
-  { t: "LinkedIn draft???", x: 640, y: 290, r: 7 },
-  { t: "TikTok script (empty)", x: 70, y: 1390, r: 6 },
-  { t: "newsletter — due today", x: 560, y: 1500, r: -6 },
-  { t: "ideas_backlog.docx", x: 610, y: 1720, r: 4 },
-  { t: "repurpose this??", x: 90, y: 1700, r: -4 },
+  { t: "rascunho LinkedIn???", x: 640, y: 290, r: 7 },
+  { t: "roteiro TikTok (vazio)", x: 70, y: 1390, r: 6 },
+  { t: "newsletter — vence hoje", x: 560, y: 1500, r: -6 },
+  { t: "ideias_backlog.docx", x: 610, y: 1720, r: 4 },
+  { t: "reaproveitar isso??", x: 90, y: 1700, r: -4 },
 ];
 
 const HookScene: React.FC<{ f: number }> = ({ f }) => {
@@ -503,13 +495,13 @@ const HookScene: React.FC<{ f: number }> = ({ f }) => {
   // speed-ramp exit: everything accelerates upward (power4.in), cut on the fastest frame
   const ramp = k(f, end - 22, end, 0, 1, P4_IN);
   const words = [
-    { w: "Still spending", at: 0.33, size: 92, y: 560 },
-    { w: "HOURS", at: 1.18, size: 290, y: 690, hero: true },
-    { w: "repurposing", at: 1.88, size: 112, y: 1010 },
+    { w: "Ainda gasta", at: 0.3, size: 92, y: 560 },
+    { w: "HORAS", at: 1.02, size: 290, y: 690, hero: true },
+    { w: "reaproveitando", at: 1.38, size: 104, y: 1010 },
   ];
-  const oneAt = S(2.55);
-  const ideaAt = S(2.85);
-  const shake = f >= S(1.18) && f < S(1.18) + 16 ? Math.sin(f * 3.1) * (S(1.18) + 16 - f) * 1.6 : 0;
+  const oneAt = S(2.3);
+  const ideaAt = S(2.65);
+  const shake = f >= S(1.02) && f < S(1.02) + 16 ? Math.sin(f * 3.1) * (S(1.02) + 16 - f) * 1.6 : 0;
   const clockRot = f * 14;
   return (
     <AbsoluteFill style={{ transform: `translateY(${-760 * ramp}px) scaleY(${1 + ramp * 0.25})`, filter: `blur(${ramp * 18}px)`, opacity: 1 - ramp * 0.3 }}>
@@ -525,7 +517,7 @@ const HookScene: React.FC<{ f: number }> = ({ f }) => {
         );
       })}
       {/* clock behind HOURS */}
-      <svg width="520" height="520" viewBox="0 0 100 100" style={{ position: "absolute", left: 280, top: 560, opacity: 0.22 * k(f, S(1.0), S(1.3), 0, 1) }}>
+      <svg width="520" height="520" viewBox="0 0 100 100" style={{ position: "absolute", left: 280, top: 560, opacity: 0.22 * k(f, S(0.85), S(1.15), 0, 1) }}>
         <circle cx="50" cy="50" r="46" fill="none" stroke={C.forge} strokeWidth="2" />
         {Array.from({ length: 12 }).map((_, i) => <line key={i} x1="50" y1="8" x2="50" y2="14" stroke={C.forge} strokeWidth="2" transform={`rotate(${i * 30} 50 50)`} />)}
         <line x1="50" y1="50" x2="50" y2="18" stroke="white" strokeWidth="2.5" strokeLinecap="round" transform={`rotate(${clockRot} 50 50)`} />
@@ -543,8 +535,8 @@ const HookScene: React.FC<{ f: number }> = ({ f }) => {
           );
         })}
         <div style={{ position: "absolute", left: 0, right: 0, top: 1150, textAlign: "center", fontFamily: inter, fontWeight: 800, fontSize: 150, letterSpacing: -5, color: C.text }}>
-          <span style={{ display: "inline-block", opacity: k(f, oneAt, oneAt + 8, 0, 1), transform: `scale(${1.7 - 0.7 * sp(f, oneAt, 8, 260)})`, color: C.forge, textShadow: "0 0 60px rgba(255,122,26,0.6)" }}>ONE</span>{" "}
-          <span style={{ display: "inline-block", ...enter(f, ideaAt, 40, 22) }}>idea?</span>
+          <span style={{ display: "inline-block", opacity: k(f, oneAt, oneAt + 8, 0, 1), transform: `scale(${1.7 - 0.7 * sp(f, oneAt, 8, 260)})`, color: C.forge, textShadow: "0 0 60px rgba(255,122,26,0.6)" }}>UMA</span>{" "}
+          <span style={{ display: "inline-block", ...enter(f, ideaAt, 40, 22) }}>ideia?</span>
         </div>
       </div>
     </AbsoluteFill>
@@ -576,16 +568,16 @@ const OutputCard: React.FC<{ f: number; i: number }> = ({ f, i }) => {
   const y = cy + (pos.y - cy) * p + Math.sin(f / 40 + i * 1.7) * 8 * p;
   const score = Math.round(k(f, at + 10, at + 70, 0, 87, P2_OUT));
   const meta = [
-    { badge: "X", color: "#18181B", title: "X Thread", line: "1/ Your roadmap is a guess. Here's how to stop guessing 👇" },
-    { badge: "in", color: "#0A66C2", title: "LinkedIn Post", line: "I wasted 6 months building features nobody asked for." },
-    { badge: "▶", color: "#E11D48", title: "30s Video Script", line: "[0–3s] “Stop building. Start asking.”" },
-    { badge: "✉", color: "#7C3AED", title: "Newsletter", line: "Subject: The 6-month mistake I'll never repeat" },
+    { badge: "X", color: "#18181B", title: "Thread X", line: "1/ Seu roadmap é um chute. Veja como parar de chutar 👇" },
+    { badge: "in", color: "#0A66C2", title: "Post LinkedIn", line: "Perdi 6 meses criando recursos que ninguém pediu." },
+    { badge: "▶", color: "#E11D48", title: "Roteiro 30s", line: "[0–3s] “Pare de construir. Comece a perguntar.”" },
+    { badge: "✉", color: "#7C3AED", title: "Newsletter", line: "Assunto: O erro de 6 meses que nunca mais repito" },
   ][i];
   return (
     <div style={{ position: "absolute", left: x, top: y, width: 420, padding: "24px 26px", borderRadius: 32, background: "rgba(16,16,26,0.94)", border: `2px solid ${newest ? "rgba(255,122,26,0.55)" : C.line}`, boxShadow: newest ? "0 40px 100px rgba(0,0,0,0.7), 0 0 60px rgba(255,122,26,0.25)" : "0 30px 80px rgba(0,0,0,0.6)", opacity: o * (1 - out) * (dof ? 0.6 : 1), filter: `blur(${dof * 2.5 + out * 12}px)`, transform: `perspective(1400px) rotateY(${pos.ry * (1 - p * 0.5)}deg) rotate(${pos.r * p}deg) scale(${(0.3 + 0.7 * p) * (newest ? 1.04 : 0.96) * (1 - out * 0.4)})`, zIndex: newest ? 5 : 2, fontFamily: inter, color: C.text }}>
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
         <div style={{ width: 62, height: 62, borderRadius: 18, background: meta.color, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: display, fontWeight: 700, fontSize: 30, color: "white", border: "1px solid rgba(255,255,255,0.15)" }}>{meta.badge}</div>
-        <div style={{ flex: 1, fontFamily: display, fontSize: 31, fontWeight: 700 }}>{meta.title}</div>
+        <div style={{ flex: 1, fontFamily: display, fontSize: 31, fontWeight: 700, whiteSpace: "nowrap" }}>{meta.title}</div>
         {i === 0 ? (
           <div style={{ fontFamily: display, fontSize: 40, fontWeight: 700 }}>{score}<span style={{ fontSize: 20, color: C.dim }}>/100</span></div>
         ) : (
@@ -630,18 +622,18 @@ const PhoneStage: React.FC<{ f: number }> = ({ f }) => {
     <AbsoluteFill style={{ transform: `translateX(${-900 * exitR}px)`, filter: `blur(${exitR * 16}px)` }}>
       {/* top titles (one at a time) */}
       {f < S(M.create) + 10 && (
-        <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center", fontFamily: display, fontSize: 84, fontWeight: 700, letterSpacing: -2, color: C.text, ...titleIn(S(3.72), S(M.create) - 4) }}>
-          Meet <span style={gradText}>HookForge AI</span>
+        <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center", fontFamily: display, fontSize: 84, fontWeight: 700, letterSpacing: -2, color: C.text, ...titleIn(S(3.5), S(M.create) - 4) }}>
+          Conheça o <span style={gradText}>HookForge AI</span>
         </div>
       )}
       {f >= S(M.results) && f < S(M.voice) + 10 && (
         <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center", fontFamily: display, fontSize: 70, fontWeight: 700, letterSpacing: -2, color: C.text, ...titleIn(S(M.results) + 4, S(M.voice) - 6) }}>
-          1 idea → <span style={gradText}>4 ready drafts</span>
+          1 ideia → <span style={gradText}>4 conteúdos</span>
         </div>
       )}
       {f >= S(M.voice) && (
         <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center", fontFamily: display, fontSize: 86, fontWeight: 700, letterSpacing: -2, color: C.text, ...enter(f, S(M.voice) + 8, 40, 28) }}>
-          Sounds like <span style={{ ...gradText, display: "inline-block", transform: `scale(${1 + punch * 0.18})` }}>YOU.</span>
+          Soa como <span style={{ ...gradText, display: "inline-block", transform: `scale(${1 + punch * 0.18})` }}>VOCÊ.</span>
         </div>
       )}
 
@@ -658,7 +650,7 @@ const PhoneStage: React.FC<{ f: number }> = ({ f }) => {
       {f >= S(M.cards[0]) && f < S(M.voice) + 12 && M.cards.map((_, i) => (f >= S(M.cards[i]) ? <OutputCard key={i} f={f} i={i} /> : null))}
 
       {/* tone chips orbit the phone in the voice beat */}
-      {f >= S(M.voice) && ["Confident", "Direct", "Witty"].map((t, i) => {
+      {f >= S(M.voice) && ["Confiante", "Direto", "Espirituoso"].map((t, i) => {
         const at = S(M.voice) + 18 + i * 5;
         const e = enter(f, at, 50, 28);
         return (
@@ -700,8 +692,8 @@ const PriceScene: React.FC<{ f: number }> = ({ f }) => {
   // arrives from the right, matching the phone's exit to the left, and keeps drifting
   const arr = k(f, a, a + 80, 0, 1, EXPO_OUT);
   const driftX = (f - a) * -0.25;
-  const unlimitedIn = sp(f, S(14.8), 10, 200);
-  const regroup = k(f, S(15.8), S(15.8) + 30, 0, 1, P3_OUT);
+  const unlimitedIn = sp(f, S(15.91), 10, 200);
+  const regroup = k(f, S(16.3), S(16.3) + 30, 0, 1, P3_OUT);
   const priceP = sp(f, slam, 8, 220);
   const shake = f >= slam && f < slam + 14 ? Math.sin(f * 3.3) * (slam + 14 - f) * 1.5 : 0;
   const exitR = k(f, S(M.cta) - 22, S(M.cta), 0, 1, P4_IN);
@@ -710,17 +702,17 @@ const PriceScene: React.FC<{ f: number }> = ({ f }) => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 560 - regroup * 260, textAlign: "center" }}>
         <div style={{ fontFamily: display, fontSize: 900, fontWeight: 700, lineHeight: 0.6, opacity: 0.08 * unlimitedIn, ...gradText, position: "absolute", left: 0, right: 0, top: -120 }}>∞</div>
         <div style={{ fontFamily: display, fontWeight: 700, fontSize: 170 - regroup * 50, letterSpacing: -6, color: C.text, transform: `scale(${1.5 - 0.5 * unlimitedIn})`, opacity: Math.min(1, unlimitedIn * 1.5) }}>
-          Unlimited<span style={{ color: C.forge }}>.</span>
+          Ilimitado<span style={{ color: C.forge }}>.</span>
         </div>
-        <div style={{ ...enter(f, S(15.82), 30, 24), fontFamily: inter, fontSize: 48, fontWeight: 600, color: C.muted, marginTop: 10 }}>content packs, for just</div>
+        <div style={{ ...enter(f, S(16.35), 30, 24), fontFamily: inter, fontSize: 48, fontWeight: 600, color: C.muted, marginTop: 10 }}>pacotes de conteúdo, por só</div>
       </div>
-      <div style={{ position: "absolute", left: 120, right: 120, top: 760, padding: "60px 40px 54px", borderRadius: 56, textAlign: "center", background: "rgba(14,14,22,0.92)", border: "3px solid rgba(255,122,26,0.5)", boxShadow: "0 0 160px rgba(255,122,26,0.35), 0 60px 120px rgba(0,0,0,0.7)", ...enter(f, S(15.9), 90, 30) }}>
+      <div style={{ position: "absolute", left: 120, right: 120, top: 760, padding: "60px 40px 54px", borderRadius: 56, textAlign: "center", background: "rgba(14,14,22,0.92)", border: "3px solid rgba(255,122,26,0.5)", boxShadow: "0 0 160px rgba(255,122,26,0.35), 0 60px 120px rgba(0,0,0,0.7)", ...enter(f, slam - 16, 90, 26) }}>
         <div style={{ fontFamily: inter, fontSize: 34, fontWeight: 800, letterSpacing: 4, color: C.forgeLight }}>HOOKFORGE PRO</div>
-        <div style={{ fontFamily: display, fontSize: 230, fontWeight: 700, letterSpacing: -8, lineHeight: 1, marginTop: 14, color: C.text, transform: `scale(${f < slam ? 0 : priceP})` }}>
+        <div style={{ fontFamily: display, fontSize: 230, fontWeight: 700, letterSpacing: -8, lineHeight: 1, marginTop: 14, color: C.text, opacity: k(f, slam - 14, slam - 2, 0, 1), transform: `scale(${f < slam ? 0.55 : 0.55 + 0.45 * priceP})` }}>
           $9.90<span style={{ fontSize: 70, color: C.dim, letterSpacing: 0 }}>/mo</span>
         </div>
         <div style={{ display: "flex", justifyContent: "center", gap: 14, marginTop: 34, flexWrap: "wrap" }}>
-          {["Unlimited packs", "Brand Voices", "Content Vault"].map((t, i) => (
+          {["Pacotes ilimitados", "Vozes de marca", "Cofre de conteúdo"].map((t, i) => (
             <span key={t} style={enter(f, slam + 14 + i * 4, 30, 24)}>
               <Chip on={false} style={{ fontSize: 30, padding: "14px 24px" }}>✓ {t}</Chip>
             </span>
@@ -728,7 +720,7 @@ const PriceScene: React.FC<{ f: number }> = ({ f }) => {
         </div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1420, textAlign: "center", fontFamily: inter, fontSize: 44, fontWeight: 600, color: C.muted, ...enter(f, slam + 40, 30, 28) }}>
-        Cancel anytime. <span style={{ color: C.text }}>Start with 3 free packs.</span>
+        Cancele quando quiser. <span style={{ color: C.text }}>3 pacotes grátis.</span>
       </div>
       <Confetti f={f} at={slam} />
     </AbsoluteFill>
@@ -746,7 +738,6 @@ const CtaScene: React.FC<{ f: number }> = ({ f }) => {
   const drift = 1 + (f - a) * 0.00008;
   const glare = -30 + k(f, S(M.endLogo) + 10, S(M.endLogo) + 70, 0, 1, P2_OUT) * 200;
   const logoP = sp(f, S(M.endLogo) + 6, 12, 160);
-  const shimmer = k(f, S(M.endLogo) + 40, S(M.endLogo) + 100, -40, 140, P2_OUT);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ transform: `translateY(${(1 - arr) * 1200 - endP * 140}px) scale(${(0.74 - endP * 0.08) * drift})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -758,13 +749,12 @@ const CtaScene: React.FC<{ f: number }> = ({ f }) => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 1390 - endP * 60, display: "flex", flexDirection: "column", alignItems: "center", opacity: k(f, a + 24, a + 44, 0, 1) }}>
         <div style={{ display: "flex", alignItems: "center", gap: 26, transform: `scale(${0.85 + 0.15 * logoP})` }}>
           <Logo size={110} glow={0.5 + 0.4 * endP} />
-          <div style={{ position: "relative", fontFamily: display, fontSize: 96, fontWeight: 700, letterSpacing: -3, color: C.text, overflow: "hidden" }}>
+          <div style={{ fontFamily: display, fontSize: 96, fontWeight: 700, letterSpacing: -3, color: C.text, textShadow: `0 0 ${30 * endP}px rgba(255,122,26,${0.35 * endP})` }}>
             HookForge<span style={{ color: C.forge }}>AI</span>
-            <div style={{ position: "absolute", inset: 0, background: `linear-gradient(105deg, transparent ${shimmer - 20}%, rgba(255,255,255,0.55) ${shimmer}%, transparent ${shimmer + 20}%)`, mixBlendMode: "overlay" }} />
           </div>
         </div>
         <div style={{ marginTop: 34, fontFamily: inter, fontSize: 48, fontWeight: 800, color: "white", padding: "26px 60px", borderRadius: 999, background: GRAD, boxShadow: "0 24px 80px rgba(255,122,26,0.55)", transform: `scale(${1 + Math.max(0, Math.sin((f - S(M.endLogo)) / 10)) * 0.03 * endP})`, ...enter(f, a + 30, 40, 30) }}>
-          Start free → hookforge.ai
+          Comece grátis → hookforge.ai
         </div>
       </div>
     </AbsoluteFill>

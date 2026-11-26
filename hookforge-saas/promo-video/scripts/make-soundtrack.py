@@ -157,7 +157,7 @@ def reverse_swell(length: float = 0.6) -> np.ndarray:
     return chime([1046.5, 1568, 2093], length, 4)[::-1] * 0.9
 
 
-# ─── Event list (seconds, final video time) ───────────────────────────────
+# ─── Event list (seconds, final video time — Portuguese voiceover cut) ──
 
 # Hook — clock accelerating under the kinetic type
 t = 0.85
@@ -166,58 +166,58 @@ while t < 3.0:
     add(tick(3000 if int(t * 10) % 2 else 2400), t, 0.55, pan=0.25)
     t += gap
     gap = max(0.11, gap * 0.93)
-add(pop(360), 0.33, 0.35)
-add(pop(420), 0.80, 0.35)
-add(impact(0.35), 1.18, 0.45)  # HOURS (smaller than the apex)
-add(pop(300), 1.88, 0.45)
-add(pop(180, 0.22), 2.55, 0.7)  # ONE
-add(click(), 2.55, 0.5)
-add(pop(520), 2.85, 0.4)
+add(pop(360), 0.30, 0.35)
+add(pop(420), 0.66, 0.35)
+add(impact(0.35), 1.02, 0.45)  # HORAS (smaller than the apex)
+add(pop(300), 1.38, 0.45)
+add(pop(180, 0.22), 2.30, 0.7)  # UMA
+add(click(), 2.30, 0.5)
+add(pop(520), 2.65, 0.4)
 add(riser(0.8), 2.45, 0.85)  # builds, ends and cuts at the speed-ramp
 add(glitch(), 3.18, 0.6)
-# 0.1s breath, then the biggest hit of the video
+# 0.1s breath, then the biggest hit of the video (music drop lands here too)
 add(impact(1.0), 3.40, 1.0)
 add(sub_drop(1.4), 3.40, 0.9)
 add(whoosh(0.55, 0.7, 0.3), 3.55 - 0.55 * 0.7, 0.55)  # phone brakes ~3.55
 add(shimmer(), 3.62, 0.8)  # logo on the splash screen
 
 # Demo
-add(whoosh(0.5, 0.3, 0.2), 5.37, 0.35)  # camera push
+add(whoosh(0.5, 0.3, 0.2), 5.07, 0.35)  # camera push
 for i in range(32):
-    add(key_tap(), 5.55 + i * (1.35 / 32) + rng.uniform(-0.008, 0.008), 0.8, pan=rng.uniform(-0.15, 0.15))
-add(click(), 7.0, 1.0)
-add(riser(0.5), 7.05, 0.7)
-add(whoosh(0.45, 0.75, 0.6), 7.6 - 0.45 * 0.75, 0.6)
+    add(key_tap(), 5.3 + i * (1.3 / 32) + rng.uniform(-0.008, 0.008), 0.8, pan=rng.uniform(-0.15, 0.15))
+add(click(), 7.15, 1.0)
+add(riser(0.75), 7.2, 0.7)
+add(whoosh(0.45, 0.75, 0.6), 7.95 - 0.45 * 0.75, 0.6)
 
-# Cards — each on its spoken word; pop at launch, whoosh peaks on arrival
-for i, (at, f) in enumerate(zip([7.62, 9.25, 10.38, 11.64], [523, 659, 784, 1046])):
+# Cards — each on its spoken phrase; pop at launch, whoosh peaks on arrival
+for i, (at, f) in enumerate(zip([8.45, 9.87, 11.63, 13.07], [523, 659, 784, 1046])):
     pan = -0.35 if i % 2 == 0 else 0.35
     add(pop(f), at, 0.55, pan=pan)
     add(whoosh(0.35, 0.7, 0.55 + i * 0.05), at + 0.2 - 0.35 * 0.7, 0.4, pan=pan)
-add(chime([1318.5, 1975.5], 0.9), 8.8, 0.45)  # virality hits 87
+add(chime([1318.5, 1975.5], 0.9), 9.62, 0.45)  # virality hits 87
 
 # Voice beat
-add(whoosh(0.6, 0.35, 0.35), 12.8, 0.45)
-for i, at in enumerate([13.2, 13.28, 13.37]):
+add(whoosh(0.6, 0.35, 0.35), 14.25, 0.45)
+for i, at in enumerate([14.65, 14.73, 14.82]):
     add(pop(700 + i * 140), at, 0.35, pan=0.4)
-add(shimmer(1.0), 14.0, 0.5)  # "YOU." punch
+add(shimmer(1.0), 15.3, 0.5)  # "VOCÊ." punch
 
 # Price
-add(whoosh(0.5, 0.85, 0.45), 14.7 - 0.5 * 0.85, 0.7)  # speed ramp peaks on the cut
-add(impact(0.55), 14.80, 0.6)  # "Unlimited."
-add(riser(0.45), 15.75, 0.55)
-add(impact(0.7), 16.25, 0.75)  # "$9.90"
-add(chime([1568, 2093], 0.35, 6), 16.27, 0.55)
-add(chime([2637, 3136, 4186], 1.2, 2.5), 16.38, 0.45)  # ka-ching ring
-add(confetti(), 16.28, 0.6)
+add(whoosh(0.5, 0.85, 0.45), 15.8 - 0.5 * 0.85, 0.7)  # speed ramp peaks on the cut
+add(impact(0.55), 15.91, 0.6)  # "Ilimitado."
+add(riser(0.45), 16.55, 0.55)
+add(impact(0.7), 17.0, 0.75)  # "$9.90"
+add(chime([1568, 2093], 0.35, 6), 17.02, 0.55)
+add(chime([2637, 3136, 4186], 1.2, 2.5), 17.13, 0.45)  # ka-ching ring
+add(confetti(), 17.03, 0.6)
 
 # CTA + end card
-add(whoosh(0.6, 0.6, 0.3), 17.6 - 0.6 * 0.6, 0.5)
-add(click(), 18.4, 0.8)
-add(chime([1046.5, 1318.5, 1568], 0.9, 4), 18.53, 0.5)  # unlocked
-add(reverse_swell(0.55), 20.0 - 0.55, 0.5)
-add(chime([523.25, 1046.5, 1568, 2093], 2.0, 1.6), 20.0, 0.6)  # logo stinger
-add(sub_drop(0.9), 20.0, 0.35)
+add(whoosh(0.6, 0.6, 0.3), 18.85 - 0.6 * 0.6, 0.5)
+add(click(), 19.4, 0.8)
+add(chime([1046.5, 1318.5, 1568], 0.9, 4), 19.53, 0.5)  # unlocked
+add(reverse_swell(0.55), 20.6 - 0.55, 0.5)
+add(chime([523.25, 1046.5, 1568, 2093], 1.4, 1.6), 20.6, 0.6)  # logo stinger
+add(sub_drop(0.9), 20.6, 0.35)
 
 # ─── Master ──────────────────────────────────────────────────────────────
 stereo = np.stack([left, right], axis=1)
