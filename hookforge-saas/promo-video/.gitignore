@@ -1,2 +1,4 @@
 node_modules
 out
+# Epidemic Sound licensed audio: download via scripts (not redistributable)
+public/music.wav
